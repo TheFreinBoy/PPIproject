@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduTask — менеджер навчальних завдань</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <strong>EduTask</strong>
+          <span>Навчальний менеджер</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="tasksView">
+          <span>▣</span> Завдання
+        </button>
+        <button class="nav-item" data-view="statsView">
+          <span>◫</span> Статистика
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <strong>Sprint 1</strong>
+        <span>Локальний застосунок для лабораторної роботи з Jira.</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Мої навчальні завдання</h1>
+          <p>Створюй, плануй та контролюй виконання навчальних справ.</p>
+        </div>
+        <div class="top-actions">
+          <button id="exportBtn" class="btn secondary">Експорт CSV</button>
+          <button id="openCreateBtn" class="btn primary">+ Нове завдання</button>
+        </div>
+      </header>
+
+      <section id="reminderPanel" class="reminder-panel hidden"></section>
+
+      <section id="tasksView" class="view active">
+        <div class="toolbar card">
+          <div class="filter-group">
+            <label>
+              Дисципліна
+              <select id="subjectFilter">
+                <option value="">Усі дисципліни</option>
+              </select>
+            </label>
+            <label>
+              Статус
+              <select id="statusFilter">
+                <option value="">Усі статуси</option>
+                <option value="new">Нове</option>
+                <option value="done">Виконано</option>
+                <option value="overdue">Прострочено</option>
+              </select>
+            </label>
+          </div>
+          <button id="resetFiltersBtn" class="btn ghost">Скинути фільтри</button>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">✓</div>
+          <h2 id="emptyTitle">Завдань поки немає</h2>
+          <p id="emptyText">Створи перше навчальне завдання, щоб почати роботу.</p>
+          <button id="emptyCreateBtn" class="btn primary">Створити завдання</button>
+        </div>
+      </section>
+
+      <section id="statsView" class="view">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Усього</span>
+            <strong id="statTotal">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Виконано</span>
+            <strong id="statDone">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Невиконано</span>
+            <strong id="statOpen">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Завершення</span>
+            <strong id="statPercent">0%</strong>
+          </article>
+        </div>
+
+        <div class="card progress-card">
+          <div class="progress-head">
+            <div>
+              <h2>Прогрес виконання</h2>
+              <p>Показники оновлюються автоматично після додавання, видалення або зміни статусу.</p>
+            </div>
+            <span id="progressLabel">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Нове завдання</h2>
+          <p id="modalSubtitle">Заповни дані навчального завдання.</p>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Закрити">×</button>
+      </div>
+
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="editingId" />
+
+        <div class="field">
+          <label for="titleInput">Назва <span>*</span></label>
+          <input id="titleInput" maxlength="120" placeholder="Наприклад: Лабораторна робота №1" />
+          <div class="field-meta">
+            <small id="titleError" class="error"></small>
+            <small id="titleCounter">0/120</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="descriptionInput">Опис</label>
+          <textarea id="descriptionInput" rows="4" placeholder="Коротко опиши, що потрібно зробити"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="subjectInput">Дисципліна <span>*</span></label>
+          <select id="subjectInput">
+            <option value="">Оберіть дисципліну</option>
+            <option>Професійна практика програмної інженерії</option>
+            <option>Програмування</option>
+            <option>Математика</option>
+            <option>Бази даних</option>
+            <option>Англійська мова</option>
+            <option>Комп'ютерні мережі</option>
+          </select>
+          <small id="subjectError" class="error"></small>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="deadlineInput">Дедлайн (Europe/Kyiv)</label>
+            <input id="deadlineInput" type="datetime-local" />
+            <button id="clearDeadlineBtn" type="button" class="text-btn">Очистити дедлайн</button>
+          </div>
+
+          <div class="field reminder-field">
+            <label class="switch-row">
+              <input id="reminderInput" type="checkbox" checked />
+              <span class="switch"></span>
+              <span>
+                <strong>Нагадування</strong>
+                <small>Показувати за 24 години до дедлайну</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelBtn" type="button" class="btn ghost">Скасувати</button>
+          <button id="saveBtn" type="submit" class="btn primary">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmBackdrop" class="modal-backdrop hidden">
+    <div class="confirm-dialog">
+      <h3>Видалити завдання?</h3>
+      <p>Цю дію неможливо скасувати.</p>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" class="btn ghost">Скасувати</button>
+        <button id="confirmDeleteBtn" class="btn danger">Видалити</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
