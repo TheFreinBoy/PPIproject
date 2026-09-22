@@ -31,6 +31,7 @@ const els = {
   titleCounter: $("titleCounter"),
   saveBtn: $("saveBtn"),
   clearDeadlineBtn: $("clearDeadlineBtn"),
+  deadlineError: $("deadlineError"),
   subjectFilter: $("subjectFilter"),
   statusFilter: $("statusFilter"),
   resetFiltersBtn: $("resetFiltersBtn"),
@@ -249,12 +250,19 @@ function openModal(task = null) {
     els.subjectInput.value = task.subject;
     els.deadlineInput.value = timestampToKyivInput(task.deadline);
     els.reminderInput.checked = !!task.reminderEnabled;
+
+    const isDone = task.status === "done";
+    els.deadlineInput.disabled = isDone;
+    els.clearDeadlineBtn.disabled = isDone;
   } else {
     els.modalTitle.textContent = "Нове завдання";
     els.modalSubtitle.textContent = "Заповни дані навчального завдання.";
     els.taskForm.reset();
     els.editingId.value = "";
     els.reminderInput.checked = true;
+
+    els.deadlineInput.disabled = false;
+    els.clearDeadlineBtn.disabled = false;
   }
 
   updateTitleCounter();
@@ -270,8 +278,11 @@ function closeModal() {
 function clearValidation() {
   els.titleError.textContent = "";
   els.subjectError.textContent = "";
+  els.deadlineError.textContent = "";
+
   els.titleInput.closest(".field").classList.remove("invalid");
   els.subjectInput.closest(".field").classList.remove("invalid");
+  els.deadlineInput.closest(".field").classList.remove("invalid");
 }
 
 function validateForm() {
@@ -293,6 +304,21 @@ function validateForm() {
     els.subjectError.textContent = "Оберіть дисципліну";
     els.subjectInput.closest(".field").classList.add("invalid");
     ok = false;
+  }
+
+  const deadlineValue = els.deadlineInput.value;
+  if (deadlineValue) {
+      const deadlineTimestamp = kyivLocalToTimestamp(deadlineValue);
+      const editingId = els.editingId.value;
+      const editingTask = tasks.find(t => t.id === editingId);
+
+      const isDeadlineChanged = !editingTask || editingTask.deadline !== deadlineTimestamp;
+
+      if (isDeadlineChanged && deadlineTimestamp && deadlineTimestamp < Date.now()) {
+          els.deadlineError.textContent = "Дедлайн не може бути у минулому часі";
+          els.deadlineInput.closest(".field").classList.add("invalid");
+          ok = false;
+      }
   }
   return ok;
 }
