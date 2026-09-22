@@ -46,7 +46,11 @@ const els = {
   statOpen: $("statOpen"),
   statPercent: $("statPercent"),
   progressLabel: $("progressLabel"),
-  progressBar: $("progressBar")
+  progressBar: $("progressBar"),
+  burgerBtn: document.getElementById("burgerBtn"),
+  sidebarMenu: document.getElementById("sidebarMenu"),
+  menuOverlay: document.getElementById("menuOverlay"),
+  closeMenuBtn: $("closeMenuBtn")
 };
 
 function loadTasks() {
@@ -57,6 +61,11 @@ function loadTasks() {
   } catch {
     return [];
   }
+}
+
+function toggleMenu() {
+    els.sidebarMenu.classList.toggle("open");
+    els.menuOverlay.classList.toggle("open");
 }
 
 function persist() {
@@ -356,7 +365,6 @@ function saveTask(event) {
       : null
   };
 
-  // Small timeout makes the disabled state visible and blocks repeated clicks.
   setTimeout(() => {
     if (existing) {
       tasks = tasks.map(t => t.id === id ? data : t);
@@ -468,7 +476,6 @@ function exportCsv() {
     .map(row => row.map(csvEscape).join(","))
     .join("\r\n");
 
-  // BOM helps Excel recognize UTF-8 Ukrainian text.
   const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -482,12 +489,33 @@ function exportCsv() {
 }
 
 function switchView(viewId) {
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === viewId));
-  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === viewId));
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+
+    const topbarTitle = document.querySelector(".topbar h1");
+    const topbarSubtitle = document.querySelector(".topbar p");
+    const topActions = document.querySelector(".top-actions");
+
+    if (viewId === "statsView") {
+        if (topbarTitle) topbarTitle.textContent = "Статистика";
+        if (topbarSubtitle) topbarSubtitle.style.display = "none";
+        if (topActions) topActions.style.display = "none";
+    } else {
+        if (topbarTitle) topbarTitle.textContent = "Мої навчальні завдання";
+        if (topbarSubtitle) {
+            topbarSubtitle.style.display = "";
+            topbarSubtitle.textContent = "Створюй, плануй та контролюй виконання навчальних справ.";
+        }
+        if (topActions) topActions.style.display = "";
+    }
 }
 
 document.querySelectorAll(".nav-item").forEach(btn => {
-  btn.addEventListener("click", () => switchView(btn.dataset.view));
+    btn.addEventListener("click", () => {
+        switchView(btn.dataset.view);
+        els.sidebarMenu.classList.remove("open");
+        els.menuOverlay.classList.remove("open");
+    });
 });
 
 els.openCreateBtn.addEventListener("click", () => openModal());
@@ -511,6 +539,10 @@ els.resetFiltersBtn.addEventListener("click", () => {
 els.exportBtn.addEventListener("click", exportCsv);
 els.cancelDeleteBtn.addEventListener("click", cancelDelete);
 els.confirmDeleteBtn.addEventListener("click", confirmDelete);
+
+els.burgerBtn.addEventListener("click", toggleMenu);
+els.menuOverlay.addEventListener("click", toggleMenu);
+els.closeMenuBtn.addEventListener("click", toggleMenu);
 els.confirmBackdrop.addEventListener("click", e => {
   if (e.target === els.confirmBackdrop) cancelDelete();
 });

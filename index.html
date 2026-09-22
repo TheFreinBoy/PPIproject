@@ -7,15 +7,19 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="menuOverlay" class="menu-overlay"></div>
   <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark">E</div>
-        <div>
-          <strong>EduTask</strong>
-          <span>Навчальний менеджер</span>
-        </div>
-      </div>
+      <aside id="sidebarMenu" class="sidebar">
+          <div class="sidebar-header">
+              <div class="brand">
+                  <div class="brand-mark">E</div>
+                  <div>
+                      <strong>EduTask</strong>
+                      <span>Навчальний менеджер</span>
+                  </div>
+              </div>
+              <button id="closeMenuBtn" class="close-menu-btn" aria-label="Закрити">✕</button>
+          </div>
 
       <nav class="nav">
         <button class="nav-item active" data-view="tasksView">
@@ -26,23 +30,22 @@
         </button>
       </nav>
 
-      <div class="sidebar-note">
-        <strong>Sprint 1</strong>
-        <span>Локальний застосунок для лабораторної роботи з Jira.</span>
-      </div>
     </aside>
 
     <main class="main">
-      <header class="topbar">
-        <div>
-          <h1>Мої навчальні завдання</h1>
-          <p>Створюй, плануй та контролюй виконання навчальних справ.</p>
-        </div>
-        <div class="top-actions">
-          <button id="exportBtn" class="btn secondary">Експорт CSV</button>
-          <button id="openCreateBtn" class="btn primary">+ Нове завдання</button>
-        </div>
-      </header>
+       <header class="topbar">
+            <div class="topbar-left">
+                <button id="burgerBtn" class="burger-btn" aria-label="Меню">☰</button>
+                <div>
+                    <h1 >Мої навчальні завдання</h1>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button id="exportBtn" class="btn secondary">Експорт CSV</button>
+                <button id="openCreateBtn" class="btn primary">+ Нове завдання</button>
+            </div>
+       </header>
 
       <section id="reminderPanel" class="reminder-panel hidden"></section>
 
