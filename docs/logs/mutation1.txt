@@ -1,0 +1,8 @@
+Мутація 1: edutask/reminder.py, 0 < remaining <= DAY -> 0 < remaining < DAY
+$ python -m pytest
+FAILED tests/unit/test_doubles.py::test_arguments - AssertionError: Expected ...
+FAILED tests/unit/test_reminder.py::test_window_edge[86400] - assert False is...
+2 failed, 33 passed in 0.22s
+
+Після повернення коду:
+35 passed in 0.09s

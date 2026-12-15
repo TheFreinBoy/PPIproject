@@ -50,3 +50,8 @@ test('EDU-12: CSV UTF-8, заголовки, коми, лапки, порожн�
   assert.equal(D.csv([],0),header);
   assert.equal(D.csv([{...task,name:'Звіт, "А"',due:null}],0),header+'"Звіт, ""А""","Курс","Нове",""\r\n');
 });
+test('EDU-6: порожня назва під час редагування відхиляється',()=>{
+  const old={...task,shown:null};
+  assert.throws(()=>D.change(old,{...task,name:'   '}),/Вкажіть назву/);
+  assert.equal(D.change(old,{...task,name:' Нова '}).name,'Нова');
+});
