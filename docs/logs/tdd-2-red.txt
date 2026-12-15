@@ -1,0 +1,4 @@
+$ pytest -q
+3 failed, 42 passed in 0.18s
+E       Failed: DID NOT RAISE <class 'ValueError'>
+tests\unit\test_time_left.py:20: Failed
