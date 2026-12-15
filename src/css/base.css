@@ -1,0 +1,105 @@
+/* Змінні теми, скидання стилів і типографіка. */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #151617;
+  --box: #202123;
+  --edge: #333537;
+  --dim: #a8aaaf;
+  --lime: #bafa43;
+  --late: #ff9188;
+  --rail: 252px;
+  font: 15px/1.45 "Segoe UI",Arial,sans-serif;
+  color: #f6f7f5;
+  background: var(--bg);
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font-weight: 500;
+  transition: background .15s,color .15s;
+}
+
+button:hover {
+  color: var(--lime);
+}
+
+svg {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+small,
+p {
+  color: var(--dim);
+}
+
+p {
+  margin: 14px 0;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: clamp(28px,3vw,36px);
+  letter-spacing: -1.15px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 23px;
+  letter-spacing: -.6px;
+}
+
+h3 {
+  font-size: 19px;
+  letter-spacing: -.35px;
+  line-height: 1.35;
+}
+
+h4 {
+  font-size: 11px;
+  color: #96999e;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 28px 14px 12px;
+}

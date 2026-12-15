@@ -1,0 +1,46 @@
+/* Сітка календаря. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  text-align: center;
+  gap: 5px;
+}
+
+.grid button {
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 0;
+  border-radius: 10px;
+  background: #292b2d;
+}
+
+.grid small {
+  padding: 12px 0;
+}
+
+.grid button span {
+  height: 8px;
+  display: flex;
+  gap: 3px;
+}
+
+.grid .dot {
+  width: 6px;
+  height: 6px;
+}
+
+.grid .muted {
+  color: #92959a;
+  background: none;
+}
+
+.grid .today {
+  box-shadow: inset 0 0 0 1px var(--lime);
+}
+
+.grid .picked {
+  background: var(--lime);
+  color: #16200c;
+  font-weight: bold;
+}
