@@ -1,0 +1,15 @@
+{
+  "name": "edutask",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Студентський планер завдань",
+  "scripts": {
+    "test": "node --test tests/js/*.test.js",
+    "coverage": "node --test --experimental-test-coverage tests/js/*.test.js",
+    "parity": "python tests/contract/parity.py",
+    "e2e": "python tests/e2e/browser.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
