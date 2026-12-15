@@ -27,4 +27,12 @@ class Reminders:
 
 
 def time_left(seconds: int) -> str:
-    raise NotImplementedError
+    hours, rest = divmod(seconds, 3600)
+    minutes = rest // 60
+    if hours and minutes:
+        return f"{hours} год {minutes} хв"
+    if hours:
+        return f"{hours} год"
+    if minutes:
+        return f"{minutes} хв"
+    return "менше хвилини"
