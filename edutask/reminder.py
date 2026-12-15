@@ -27,6 +27,8 @@ class Reminders:
 
 
 def time_left(seconds: int) -> str:
+    if not in_window(seconds):
+        raise ValueError("Нагадування лише за 24 години до дедлайну")
     hours, rest = divmod(seconds, 3600)
     minutes = rest // 60
     if hours and minutes:
