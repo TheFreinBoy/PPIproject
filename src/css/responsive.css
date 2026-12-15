@@ -1,0 +1,296 @@
+/* Адаптивність: планшет, телефон, вузькі екрани. */
+
+@media (max-width:1120px) {
+  :root {
+    --rail: 223px;
+  }
+
+  .shell {
+    padding-inline: 28px;
+  }
+
+  #side {
+    padding-inline: 12px;
+  }
+
+  #tabs button {
+    padding-inline: 9px;
+  }
+
+  .task {
+    grid-template-columns: minmax(0,1fr) 27% 105px;
+  }
+
+  .rows {
+    padding-inline: 16px;
+  }
+
+  article {
+    gap: 12px;
+  }
+
+  .art {
+    right: -18px;
+  }
+}
+
+@media (max-width:940px) {
+  #side {
+    display: none;
+  }
+
+  header .logo {
+    display: flex;
+    margin: 0 auto 0 0;
+    color: white;
+  }
+
+  .date {
+    display: none;
+  }
+
+  .shell {
+    margin: 0;
+    padding-bottom: 110px;
+  }
+
+  #mobile {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #1f2022;
+    border-top: 1px solid var(--edge);
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    z-index: 2;
+  }
+
+  #mobile button {
+    flex: 1;
+    flex-direction: column;
+    font-size: 12px;
+    color: var(--dim);
+    gap: 5px;
+  }
+
+  #mobile .active {
+    color: var(--lime);
+  }
+
+  header {
+    height: 77px;
+  }
+}
+
+@media (max-width:715px) {
+  .bar {
+    flex-wrap: wrap;
+    margin: 18px 0 10px;
+  }
+
+  .search {
+    flex: 1;
+    width: auto;
+  }
+
+  #tabs {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  #tabs button {
+    font-size: 13px;
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .shell {
+    padding-inline: 16px;
+  }
+
+  .task {
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    padding-block: 15px;
+  }
+
+  .about {
+    grid-column: 1/-1;
+  }
+
+  .task strong {
+    font-size: 15px;
+  }
+
+  .task .due {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .due svg {
+    width: 13px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+
+  article {
+    align-items: flex-start;
+    position: relative;
+    gap: 11px;
+  }
+
+  .about {
+    padding-right: 27px;
+  }
+
+  article>.ib {
+    position: absolute;
+    right: -10px;
+    top: 6px;
+  }
+
+  .tick {
+    margin-top: 16px;
+  }
+
+  .art {
+    width: 43%;
+    right: -12px;
+  }
+
+  .progress {
+    padding: 16px 18px;
+    min-height: 112px;
+    border-radius: 16px;
+  }
+
+  .progress strong {
+    font-size: 15px;
+  }
+
+  .progress .between b {
+    font-size: 18px;
+  }
+
+  .progress span {
+    font-size: 12px;
+  }
+
+  .progress>div {
+    width: 60%;
+  }
+
+  progress {
+    height: 6px;
+    margin: 10px 0;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .card .danger {
+    margin-left: 0;
+  }
+
+  .grid {
+    gap: 3px;
+  }
+
+  .grid button {
+    font-size: 14px;
+  }
+
+  .logo {
+    font-size: 20px;
+    gap: 7px;
+  }
+
+  .logo svg {
+    width: 29px;
+  }
+
+  .export span {
+    display: none;
+  }
+
+  .export svg {
+    width: 20px;
+  }
+
+  .heading {
+    margin: 8px 0 18px;
+    gap: 6px;
+  }
+
+  .heading h1,
+  main>h1 {
+    font-size: 24px;
+  }
+
+  .heading .primary {
+    font-size: 13px;
+    min-height: 39px;
+    padding: 9px 11px;
+    gap: 4px;
+  }
+
+  .heading .primary svg {
+    width: 17px;
+  }
+
+  dialog {
+    padding: 17px;
+  }
+
+  .dates input {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width:380px) {
+  #tabs small {
+    display: none;
+  }
+
+  #tabs button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+
+  .heading h1 {
+    font-size: 21px;
+  }
+
+  .shell {
+    padding-inline: 10px;
+  }
+
+  .rows {
+    padding-inline: 11px;
+  }
+
+  .progress>div {
+    width: 64%;
+  }
+
+  .art {
+    right: -20px;
+  }
+
+  .task .due {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,125 @@
+/* Діалоги, форми та спливаюче сповіщення. */
+
+dialog {
+  width: min(500px,95vw);
+  padding: 25px;
+  background: #202123;
+  border: 1px solid #414347;
+  border-radius: 22px;
+  color: white;
+  max-height: 92dvh;
+  overflow-wrap: anywhere;
+}
+
+dialog::backdrop {
+  background: #08090ac9;
+  backdrop-filter: blur(4px);
+}
+
+.dialoghead {
+  margin-bottom: 20px;
+}
+
+#error:not(:empty) {
+  color: #ffaaa4;
+  background: #422e2e;
+  padding: 11px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+}
+
+form,
+.stack {
+  display: grid;
+  gap: 17px;
+  grid-template-columns: minmax(0,1fr);
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #d6d8d9;
+  font-size: 14px;
+}
+
+input,
+textarea,
+select {
+  background: #292b2d;
+  border: 1px solid #494b4e;
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.dates {
+  margin-top: -8px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.switch input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--lime);
+  margin: 0;
+}
+
+.actions,
+.stack {
+  margin-top: 10px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.stack {
+  gap: 9px;
+  margin-top: 22px;
+}
+
+dialog h3 {
+  margin: 12px 0;
+}
+
+.meta {
+  margin: 12px 0;
+  color: #d3d5d6;
+}
+
+.desc {
+  white-space: pre-wrap;
+}
+
+.alert {
+  flex-direction: column;
+  align-items: flex-start;
+  background: #2b2d30;
+  margin-top: 8px;
+  gap: 5px;
+}
+
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e1f9bd;
+  color: #1a2414;
+  text-align: center;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-weight: 600;
+  width: max-content;
+  max-width: 92vw;
+  box-shadow: 0 8px 40px #0005;
+  pointer-events: none;
+}

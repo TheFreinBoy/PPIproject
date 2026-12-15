@@ -1,0 +1,218 @@
+/* Каркас сторінки: бічне меню, верхня панель, контейнер. */
+
+#side {
+  width: var(--rail);
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #1b1c1e;
+  border-right: 1px solid #2c2d2f;
+  padding: 32px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 750;
+  margin: 0 12px;
+}
+
+#side nav {
+  margin: 42px 0 0;
+  display: grid;
+  gap: 6px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--edge);
+}
+
+#side button {
+  padding: 13px 14px;
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: 11px;
+  color: #c6c8cc;
+  gap: 13px;
+  text-align: left;
+}
+
+#side button:hover,
+.ib:hover,
+.secondary:hover,
+.stat:hover,
+.alert:hover {
+  background: #2c2e30;
+  color: white;
+}
+
+#side .active {
+  background: #313b24;
+  color: var(--lime);
+  font-weight: 600;
+}
+
+#side section {
+  padding-bottom: 30px;
+}
+
+#side section button {
+  font-size: 14px;
+  padding-block: 11px;
+}
+
+#side section .selected {
+  background: #2c2e30;
+  color: #fff;
+}
+
+#side button span,
+.stat span {
+  flex: 1;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#side button small {
+  font-size: 13px;
+  color: #999da1;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+#side .profile {
+  margin-top: auto;
+  border-radius: 0;
+  padding: 22px 4px 0;
+  border-top: 1px solid var(--edge);
+  font-weight: 600;
+  color: white;
+  font-size: 13px;
+  gap: 9px;
+}
+
+#side .profile span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.profile small {
+  display: block;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.avatar {
+  background: #424830;
+  color: #d9ff96;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.shell {
+  margin-left: var(--rail);
+  padding: 0 clamp(28px,5vw,92px) 60px;
+}
+
+header,
+main {
+  max-width: 1090px;
+  margin: auto;
+}
+
+header,
+.date,
+.between,
+.heading,
+.bar,
+.tags,
+.actions,
+.meta,
+.stat,
+.switch,
+.dates,
+.dialoghead,
+.numbers {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header {
+  height: 94px;
+  color: #bcc0c1;
+  font-size: 14px;
+}
+
+.date {
+  margin-right: auto;
+  gap: 9px;
+}
+
+header .logo,
+#mobile {
+  display: none;
+}
+
+.export {
+  gap: 8px;
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.export svg {
+  width: 17px;
+}
+
+.ib {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  color: #b9bbbe;
+  position: relative;
+  flex: none;
+}
+
+header .ib,
+.bar .ib,
+.secondary {
+  border: 1px solid #393b3e;
+  background: var(--box);
+}
+
+.lit:after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  right: 8px;
+  top: 7px;
+  background: var(--lime);
+  border-radius: 50%;
+  border: 1px solid var(--box);
+}
+
+.heading,
+.between,
+.dialoghead {
+  justify-content: space-between;
+}
+
+.heading,
+main>h1 {
+  margin: 12px 0 25px;
+}
