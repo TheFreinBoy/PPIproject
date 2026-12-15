@@ -24,3 +24,7 @@ class Reminders:
             return False
         self.repo.mark(task.key, task.due)
         return True
+
+
+def time_left(seconds: int) -> str:
+    raise NotImplementedError
