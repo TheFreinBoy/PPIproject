@@ -1,4 +1,6 @@
-DAY = 24 * 60 * 60
+MINUTE = 60
+HOUR = 60 * MINUTE
+DAY = 24 * HOUR
 
 
 def in_window(remaining: int) -> bool:
@@ -27,10 +29,11 @@ class Reminders:
 
 
 def time_left(seconds: int) -> str:
+    """Текст залишку для нагадування: «1 год 30 хв», «45 хв», «менше хвилини»."""
     if not in_window(seconds):
         raise ValueError("Нагадування лише за 24 години до дедлайну")
-    hours, rest = divmod(seconds, 3600)
-    minutes = rest // 60
+    hours, rest = divmod(seconds, HOUR)
+    minutes = rest // MINUTE
     if hours and minutes:
         return f"{hours} год {minutes} хв"
     if hours:
